@@ -44,9 +44,8 @@ footer{background:#00122f;color:#fff}
 <form id="f"><label>Votre demande<select id="obj"><option value="creation">Création de société</option><option value="fermeture">Fermeture de société</option><option value="gerance">Changement de gérance</option><option value="radiation">Levée de radiation</option><option value="">Autre demande</option></select></label><label>Votre nom<input id="nom" autocomplete="name"></label><label>Votre situation, en quelques mots<textarea id="det"></textarea></label><a class="btn" id="go" href="https://wa.me/" target="_blank" rel="noopener"><svg class="w" aria-hidden="true"><use href="#wa"/></svg>Continuer sur WhatsApp</a></form></div></section></main><footer><div class="in"><img src="logo-clair.png" width="700" height="480" alt="Legalink Corporate" loading="lazy"><div><b>Nos services</b><ul><li><a data-s="creation" href="https://wa.me/" target="_blank" rel="noopener">Création de société</a></li><li><a data-s="fermeture" href="https://wa.me/" target="_blank" rel="noopener">Fermeture de société</a></li><li><a data-s="gerance" href="https://wa.me/" target="_blank" rel="noopener">Changement de gérance</a></li><li><a data-s="radiation" href="https://wa.me/" target="_blank" rel="noopener">Levée de radiation</a></li></ul></div><div><b>Informations</b><ul><li><a href="#services">Tarifs</a></li><li><a href="#deroulement">Déroulement</a></li><li><a href="#questions">Questions fréquentes</a></li></ul></div><div><b>Contact</b><ul><li><a id="tel" data-s="" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></li></ul></div></div></footer><a class="bulle" data-s="" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Nous contacter"><svg class="w" aria-hidden="true"><use href="#wa"/></svg></a>
 <script>
 {
-/* À COMPLÉTER : numéro au format international, chiffres seulement (ni +, ni espaces, ni 0 initial).
-   Tant qu'il est vide, WhatsApp demande à qui envoyer le message. */
-const NUMERO = '';
+/* À COMPLÉTER : numéro au format international, chiffres seulement (ni +, ni espaces, ni 0 initial). */
+const NUMERO = '33768909477';
 const OBJETS = {
  "creation": "la création de société (700 €)",
  "fermeture": "la fermeture de société (900 €)",
@@ -56,7 +55,7 @@ const OBJETS = {
 const msg = id => 'Bonjour, je serais intéressé(e) par ' + (OBJETS[id] || 'vos services') + '. Pouvez-vous me donner plus d’informations ?';
 const lien = t => 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(t);
 document.querySelectorAll('[data-s]').forEach(a => a.href = lien(msg(a.dataset.s)));
-if (NUMERO) document.getElementById('tel').textContent = 'WhatsApp : +' + NUMERO;
+if (NUMERO) document.getElementById('tel').textContent = 'WhatsApp : +33 7 68 90 94 77';
 const $ = i => document.getElementById(i);
 const maj = () => $('go').href = lien([msg($('obj').value), $('det').value.trim(), $('nom').value.trim()].filter(Boolean).join('\n\n'));
 $('f').addEventListener('input', maj);
