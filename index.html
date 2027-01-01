@@ -65,6 +65,15 @@ footer{background:#fff;color:#43516b;border-top:0}footer b{color:#0a1b3d;font-si
 <a class="haut" id="haut" href="#accueil" aria-label="Remonter en haut du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a><a class="bulle" data-s="" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Nous contacter"><svg class="w" aria-hidden="true"><use href="#wa"/></svg></a>
 <script>
 {
+/* Après une actualisation, revenir tout en haut */
+const actu = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+history.scrollRestoration = actu ? 'manual' : 'auto';
+if (actu) {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const sommet = () => scrollTo({top: 0, behavior: 'instant'});
+  sommet();
+  addEventListener('load', sommet, {once: true});
+}
 /* À COMPLÉTER : numéro au format international, chiffres seulement (ni +, ni espaces, ni 0 initial). */
 const NUMERO = '33768909477';
 const OBJETS = {
